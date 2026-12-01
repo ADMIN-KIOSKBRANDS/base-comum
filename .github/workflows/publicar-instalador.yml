@@ -16,12 +16,16 @@ jobs:
   publicar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # Sem actions/checkout: a organizacao exige acao fixada por SHA, e so o gh basta aqui.
       - name: Enviar o windows.cmd para a release "instalador"
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
+          gh api "repos/$GH_REPO/contents/instalacao/windows.cmd?ref=$GITHUB_SHA" \
+            -H "Accept: application/vnd.github.raw" > windows.cmd
+          test -s windows.cmd
           gh release view instalador >/dev/null 2>&1 || gh release create instalador \
             --title "Instalador do harness (Windows)" \
             --notes "Cópia do instalacao/windows.cmd do main, trocada a cada mudança. Não edite à mão."
-          gh release upload instalador instalacao/windows.cmd --clobber
+          gh release upload instalador windows.cmd --clobber

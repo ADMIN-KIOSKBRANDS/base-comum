@@ -29,6 +29,8 @@ exit /b
 $ErrorActionPreference = 'Stop'
 # A barra de progresso do PowerShell 5.1 deixa o download lento e trava o desenho da janela.
 $ProgressPreference = 'SilentlyContinue'
+# O claude escreve em UTF-8; sem isto os simbolos dele saem trocados nesta janela.
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
 
 # Elevado com a senha de outra conta, tudo iria para o perfil dela (PATH, login do GitHub, plugin, instalacao.yaml).
 if ($env:KIOSK_USUARIO_ORIGINAL -and $env:KIOSK_USUARIO_ORIGINAL -ne $env:USERNAME.Replace(' ', '')) {

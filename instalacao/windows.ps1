@@ -28,13 +28,16 @@ Update-Path
 
 Write-Host '== 2/5 Claude Code =='
 $bin = "$HOME\.local\bin"
-if (-not (Test-Path "$bin\claude.exe")) {
+if (Test-Comando claude) {
+    Write-Host 'claude ja instalado.'
+} elseif (-not (Test-Path "$bin\claude.exe")) {
     # Em outro processo: um exit dentro do instalador encerraria este arquivo.
     powershell -NoProfile -ExecutionPolicy Bypass -Command 'irm https://claude.ai/install.ps1 | iex'
     Assert-Saida 'O instalador do Claude Code'
 }
+# So quando o claude veio do instalador oficial e a pasta dele ficou fora do PATH.
 $pathUsuario = [Environment]::GetEnvironmentVariable('Path', 'User')
-if (($pathUsuario -split ';') -notcontains $bin) {
+if ((Test-Path "$bin\claude.exe") -and ($pathUsuario -split ';') -notcontains $bin) {
     [Environment]::SetEnvironmentVariable('Path', "$pathUsuario;$bin", 'User')
 }
 Update-Path
@@ -49,6 +52,11 @@ if ($LASTEXITCODE -ne 0) {
 }
 gh auth setup-git
 Assert-Saida 'gh auth setup-git'
+# Conta logada mas de fora da organizacao: avisa aqui, em vez de falhar no clone do plugin.
+gh api repos/ADMIN-KIOSKBRANDS/second-brain --silent
+if ($LASTEXITCODE -ne 0) {
+    throw 'A conta do GitHub logada nao ve o repositorio ADMIN-KIOSKBRANDS/second-brain. Rode "gh auth login" com a conta da organizacao e rode este arquivo de novo.'
+}
 
 Write-Host '== 4/5 instalacao.yaml =='
 $instalacao = "$HOME\.second-brain\instalacao.yaml"

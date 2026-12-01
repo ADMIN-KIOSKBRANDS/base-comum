@@ -70,4 +70,4 @@ Exemplo (os nomes abaixo são ilustrativos; troque pelos seus):
 
 Não copie o `settings.json` de outra pessoa por inteiro: ele traz permissões e caminhos dela.
 
-Meta de tokens do primeiro pedido: (tarefa 5)
+Meta de tokens do primeiro pedido: até 44 mil, medido com `/context` no começo de uma sessão nova em 01/12/2026 (43,3 mil no harness de referência da TI). Se o seu passar disso, desligue conectores, plugins e skills sem uso.

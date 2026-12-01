@@ -23,8 +23,9 @@ Instale o Claude Code pelo instalador oficial. Comando copiado da documentação
 irm https://claude.ai/install.ps1 | iex
 ```
 
-Depois feche e abra o terminal e rode `claude --version`. Ele deve imprimir um número de versão.
-Na primeira vez, rode `claude` e siga o login pelo navegador.
+Depois feche e abra o terminal e rode `claude --version`. Ele deve imprimir um número de versão. Esse comando
+não abre sessão. Não rode `claude` sozinho agora: o primeiro `claude` e o login ficam para a seção 6, depois do
+`instalacao.yaml`.
 
 ## 2. Saia da conta do Windows e entre de novo
 
@@ -65,7 +66,8 @@ claude plugin install kiosk@kiosk -y
 
 ## 6. Confira
 
-Abra uma sessão nova do Claude Code:
+Agora, com o `instalacao.yaml` criado, rode `claude` pela primeira vez e siga o login pelo navegador. Na
+sessão nova:
 
 - `/skills` lista as skills com o prefixo do plugin, por exemplo `kiosk:second-brain-capture`.
 - `/mcp` mostra `plugin:kiosk:pessoal` conectado.

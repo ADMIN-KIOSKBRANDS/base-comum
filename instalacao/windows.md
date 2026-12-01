@@ -40,9 +40,15 @@ no PATH do seu usuário:
 [Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path','User') + ";$HOME\.local\bin", 'User')
 ```
 
-Depois feche e abra o terminal e rode `claude --version`. Ele deve imprimir um número de versão. Esse comando
-não abre sessão. Não rode `claude` sozinho agora: o primeiro `claude` e o login ficam para a seção 6, depois do
-`instalacao.yaml`.
+Depois feche e abra o terminal e rode:
+
+```powershell
+claude --version
+uvx --version
+```
+
+Cada um deve imprimir um número de versão. Esses comandos não abrem sessão. Não rode `claude` sozinho agora: o
+primeiro `claude` e o login ficam para a seção 6, depois do `instalacao.yaml`.
 
 ## 2. Saia da conta do Windows e entre de novo
 
@@ -50,6 +56,12 @@ Depois do `winget`, saia da sua conta do Windows (sair da sessão) e entre de no
 o `claude` da linha de comando. O app desktop, porém, herda o PATH do Explorer, e reiniciar o app não basta.
 Sem esse passo, o `/mcp` mostra `plugin:kiosk:pessoal` com "Connection closed", porque o app não acha o `uvx`.
 Isso foi visto em 30/11, com o app reiniciado às 17:50 e o Explorer aberto desde as 08:07.
+
+Para sair pela linha de comando (fecha tudo o que estiver aberto; salve antes):
+
+```powershell
+logoff
+```
 
 ## 3. Entre no GitHub com a conta da organização
 
@@ -91,11 +103,25 @@ claude plugin install kiosk@kiosk -y
 
 ## 6. Confira
 
-Agora, com o `instalacao.yaml` criado, rode `claude` pela primeira vez e siga o login pelo navegador. Na
-sessão nova:
+Agora, com o `instalacao.yaml` criado, rode `claude` pela primeira vez e siga o login pelo navegador:
 
-- `/skills` lista as skills com o prefixo do plugin, por exemplo `kiosk:second-brain-capture`.
-- `/mcp` mostra `plugin:kiosk:pessoal` conectado.
+```powershell
+claude
+```
+
+Na sessão nova, digite:
+
+```text
+/skills
+```
+
+Ele lista as skills com o prefixo do plugin, por exemplo `kiosk:second-brain-capture`. Depois:
+
+```text
+/mcp
+```
+
+Ele mostra `plugin:kiosk:pessoal` conectado.
 
 Na primeira vez o `uvx` baixa o Python e as dependências do MCP, e o `/mcp` pode mostrar `plugin:kiosk:pessoal`
 com falha (`×`). Nesse caso, selecione o servidor no `/mcp` e escolha **Reconnect**.
@@ -113,12 +139,30 @@ Registre na minha daily de hoje: instalei o harness pessoal da KIOSK no Windows 
 ```
 
 O arquivo aparece em `~/.second-brain/pessoal/daily/AAAA-MM-DD.md`, e a ferramenta `buscar_pessoal` passa a
-achá-lo: peça "busque na minha pasta pessoal por instalação do harness".
+achá-lo. Peça:
+
+```text
+busque na minha pasta pessoal por instalação do harness
+```
+
+Saia do `claude` e confira no PowerShell o plugin ativo e o começo da daily de hoje (deve trazer `type: daily`):
+
+```powershell
+claude plugin list
+Get-Content "$HOME\.second-brain\pessoal\daily\$(Get-Date -Format yyyy-MM-dd).md" -TotalCount 5 -Encoding UTF8
+```
 
 ## 8. Atualizar e remover
 
+Para atualizar:
+
 ```powershell
 claude plugin marketplace update kiosk
+```
+
+Para remover:
+
+```powershell
 claude plugin uninstall kiosk@kiosk
 claude plugin marketplace remove kiosk
 ```

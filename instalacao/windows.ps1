@@ -16,7 +16,20 @@ function Assert-Saida($oQue) {
 
 Write-Host '== 1/5 Git, GitHub CLI e uv =='
 if (-not (Test-Comando winget)) {
-    throw 'winget nao encontrado. Instale-o pela secao 1 da instalacao/windows.md e rode este arquivo de novo.'
+    # Windows sem winget (o Windows Sandbox, por exemplo). A instalacao dele pede administrador.
+    $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole(
+        [Security.Principal.WindowsBuiltInRole]::Administrator)
+    if (-not $admin) {
+        throw 'winget nao encontrado. Abra o PowerShell como administrador e rode este arquivo de novo, para ele instalar o winget.'
+    }
+    Write-Host 'winget nao encontrado; instalando.'
+    Install-PackageProvider -Name NuGet -Force | Out-Null
+    Install-Module -Name Microsoft.WinGet.Client -Force -Repository PSGallery | Out-Null
+    Repair-WinGetPackageManager -AllUsers
+    Update-Path
+    if (-not (Test-Comando winget)) {
+        throw 'O winget foi instalado, mas este terminal ainda nao o enxerga. Feche e abra o PowerShell e rode este arquivo de novo.'
+    }
 }
 $pacotes = [ordered]@{ git = 'Git.Git'; gh = 'GitHub.cli'; uv = 'astral-sh.uv' }
 foreach ($comando in $pacotes.Keys) {

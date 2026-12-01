@@ -27,6 +27,8 @@ exit /b
 # Pode rodar de novo: o que ja existe e pulado, e o instalacao.yaml nunca e sobrescrito.
 # Mensagens sem acento de proposito: o PowerShell 5.1 le .ps1 sem BOM como ANSI e trocaria os acentos.
 $ErrorActionPreference = 'Stop'
+# A barra de progresso do PowerShell 5.1 deixa o download lento e trava o desenho da janela.
+$ProgressPreference = 'SilentlyContinue'
 
 # Elevado com a senha de outra conta, tudo iria para o perfil dela (PATH, login do GitHub, plugin, instalacao.yaml).
 if ($env:KIOSK_USUARIO_ORIGINAL -and $env:KIOSK_USUARIO_ORIGINAL -ne $env:USERNAME.Replace(' ', '')) {
@@ -44,6 +46,9 @@ function Assert-Saida($oQue) {
     if ($LASTEXITCODE -ne 0) { throw "$oQue falhou (codigo $LASTEXITCODE). Veja a instalacao/windows.md." }
 }
 
+Write-Host 'Alguns passos levam minutos sem nada novo na tela. Nao feche a janela.'
+Write-Host 'Nao clique dentro dela: o clique pausa a tela. Se pausar, aperte Esc.'
+Write-Host ''
 Write-Host '== 1/5 Git, GitHub CLI e uv =='
 if (-not (Test-Comando winget)) {
     # Windows sem winget (o Windows Sandbox, por exemplo). A instalacao dele pede administrador.
@@ -64,6 +69,7 @@ if (-not (Test-Comando winget)) {
 $pacotes = [ordered]@{ git = 'Git.Git'; gh = 'GitHub.cli'; uv = 'astral-sh.uv' }
 foreach ($comando in $pacotes.Keys) {
     if (Test-Comando $comando) { Write-Host "$comando ja instalado."; continue }
+    Write-Host "Instalando $comando (pode levar alguns minutos)..."
     winget install --id $pacotes[$comando] -e --source winget --accept-source-agreements --accept-package-agreements
     Assert-Saida "winget install $($pacotes[$comando])"
 }
@@ -75,7 +81,8 @@ if (Test-Comando claude) {
     Write-Host 'claude ja instalado.'
 } elseif (-not (Test-Path "$bin\claude.exe")) {
     # Em outro processo: um exit dentro do instalador encerraria este arquivo.
-    powershell -NoProfile -ExecutionPolicy Bypass -Command 'irm https://claude.ai/install.ps1 | iex'
+    Write-Host 'Baixando e instalando o Claude Code (pode levar alguns minutos sem nada novo na tela)...'
+    powershell -NoProfile -ExecutionPolicy Bypass -Command '$ProgressPreference = ''SilentlyContinue''; irm https://claude.ai/install.ps1 | iex'
     Assert-Saida 'O instalador do Claude Code'
 }
 # So quando o claude veio do instalador oficial e a pasta dele ficou fora do PATH.
@@ -139,7 +146,10 @@ foreach ($id in $extras.Keys) {
 # Com a entrada fechada o servidor sobe e sai sozinho.
 $raiz = Get-ChildItem "$HOME\.claude\plugins\cache\kiosk\kiosk" -Directory -ErrorAction SilentlyContinue |
     Sort-Object LastWriteTime | Select-Object -Last 1
-if ($raiz) { $null | uvx --from $raiz.FullName second-brain-pessoal }
+if ($raiz) {
+    Write-Host 'Preparando o MCP pessoal: baixa o Python e as dependencias (pode levar alguns minutos)...'
+    $null | uvx --from $raiz.FullName second-brain-pessoal
+}
 if (-not $raiz -or $LASTEXITCODE -ne 0) {
     Write-Warning 'Nao deu para preparar o MCP pessoal. Se o /mcp mostrar falha, use o Reconnect (secao 6).'
 }

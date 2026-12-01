@@ -9,18 +9,35 @@ administrador. Ao terminar, leia [`harness-pessoal.md`](../harness-pessoal.md).
 Instale com o `winget`:
 
 ```powershell
-winget install --id Git.Git -e
-winget install --id GitHub.cli -e
-winget install --id astral-sh.uv -e
+winget install --id Git.Git -e --source winget
+winget install --id GitHub.cli -e --source winget
+winget install --id astral-sh.uv -e --source winget
 ```
 
-O `uv` fornece o `uvx`, que inicia o MCP `pessoal`. O `gh` e o `git` dão acesso ao repositório privado.
+O `uv` fornece o `uvx`, que inicia o MCP `pessoal`. O `gh` e o `git` dão acesso ao repositório privado. O
+`--source winget` evita o erro `Falha na pesquisa da origem: msstore` em máquina sem acesso à Microsoft Store.
+
+Se `winget --version` falhar (acontece no Windows Sandbox, que vem sem ele), instale-o antes, num PowerShell
+de administrador, e abra o terminal de novo:
+
+```powershell
+Install-PackageProvider -Name NuGet -Force | Out-Null
+Install-Module -Name Microsoft.WinGet.Client -Force -Repository PSGallery | Out-Null
+Repair-WinGetPackageManager -AllUsers
+```
 
 Instale o Claude Code pelo instalador oficial. Comando copiado da documentação oficial
 (<https://code.claude.com/docs/en/setup>) em 01/12/2026; se não funcionar, use o comando atual dessa página:
 
 ```powershell
 irm https://claude.ai/install.ps1 | iex
+```
+
+Se o instalador avisar que `C:\Users\<você>\.local\bin` não está no PATH (`is not in your PATH`), ponha a pasta
+no PATH do seu usuário:
+
+```powershell
+[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path','User') + ";$HOME\.local\bin", 'User')
 ```
 
 Depois feche e abra o terminal e rode `claude --version`. Ele deve imprimir um número de versão. Esse comando
@@ -45,7 +62,15 @@ Escolha GitHub.com e entre com a conta que pertence à organização `ADMIN-KIOS
 
 ## 4. Crie o `instalacao.yaml` antes do primeiro `claude`
 
-Crie `~/.second-brain/instalacao.yaml` (no PowerShell, a pasta é `$HOME\.second-brain`). O arquivo mínimo é:
+Crie `~/.second-brain/instalacao.yaml` (no PowerShell, a pasta é `$HOME\.second-brain`):
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.second-brain" | Out-Null
+Set-Content "$HOME\.second-brain\instalacao.yaml" "tipo: pessoa"
+Get-Content "$HOME\.second-brain\instalacao.yaml"
+```
+
+A última linha deve imprimir o arquivo mínimo:
 
 ```yaml
 tipo: pessoa
@@ -72,12 +97,23 @@ sessão nova:
 - `/skills` lista as skills com o prefixo do plugin, por exemplo `kiosk:second-brain-capture`.
 - `/mcp` mostra `plugin:kiosk:pessoal` conectado.
 
-Se faltar o `instalacao.yaml`, o `/mcp` mostra esta mensagem: `(mensagem real: tarefa 6)`.
+Na primeira vez o `uvx` baixa o Python e as dependências do MCP, e o `/mcp` pode mostrar `plugin:kiosk:pessoal`
+com falha (`×`). Nesse caso, selecione o servidor no `/mcp` e escolha **Reconnect**.
+
+Se faltar o `instalacao.yaml`, o `/mcp` mostra o servidor conectado do mesmo jeito. O erro só aparece quando uma
+ferramenta é chamada: `buscar_pessoal` e `instalacao` respondem
+`<caminho>\instalacao.yaml: arquivo ausente; crie-o a partir de esteira/instalacao.exemplo.yaml`.
 
 ## 7. Primeira daily
 
-Peça: "registre esta sessão no second-brain". O arquivo aparece em
-`~/.second-brain/pessoal/daily/AAAA-MM-DD.md`, e a ferramenta `buscar_pessoal` passa a achá-lo.
+Uma sessão nova não tem o que salvar, então peça um registro com conteúdo:
+
+```text
+Registre na minha daily de hoje: instalei o harness pessoal da KIOSK no Windows seguindo a instalacao/windows.md da base-comum.
+```
+
+O arquivo aparece em `~/.second-brain/pessoal/daily/AAAA-MM-DD.md`, e a ferramenta `buscar_pessoal` passa a
+achá-lo: peça "busque na minha pasta pessoal por instalação do harness".
 
 ## 8. Atualizar e remover
 

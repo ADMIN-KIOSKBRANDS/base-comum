@@ -6,12 +6,18 @@ administrador. Ao terminar, leia [`harness-pessoal.md`](../harness-pessoal.md).
 
 ## Atalho: o instalador
 
-O arquivo [`windows.ps1`](windows.ps1) faz as seções 1, 3, 4 e 5 de uma vez. Abra-o no GitHub, clique em
-**Download raw file** e rode no PowerShell:
+O arquivo [`windows.cmd`](windows.cmd) faz as seções 1, 3, 4 e 5 de uma vez:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File "$HOME\Downloads\windows.ps1"
-```
+1. Abra o [`windows.cmd`](windows.cmd) no GitHub e clique em **Download raw file** (a seta para baixo, no alto à
+   direita do arquivo).
+2. Na pasta Downloads, dê dois cliques no `windows.cmd`.
+3. Se aparecer "O Windows protegeu o computador", clique em **Mais informações** e em **Executar assim mesmo**.
+4. O Windows pede a permissão de administrador: clique em **Sim**.
+5. Acompanhe a janela preta. Ela abre o navegador para o login do GitHub e avisa quando terminou.
+
+A permissão tem que ser dada pela sua própria conta. Se o Windows pedir a senha de outra conta (a sua não é
+administradora), o instalador para sem instalar nada, porque tudo iria para o perfil da outra conta. Nesse caso,
+siga as seções abaixo.
 
 Ele pode ser rodado de novo: pula o que já está instalado e nunca sobrescreve o `instalacao.yaml`. Quando
 terminar, continue na seção 6. Se ele parar com erro, a seção correspondente abaixo traz o passo manual.

@@ -12,10 +12,12 @@ O arquivo [`windows.cmd`](windows.cmd) faz as seções 1, 3, 4 e 5 de uma vez:
    direita do arquivo).
 2. Na pasta Downloads, dê dois cliques no `windows.cmd`.
 3. Se aparecer "O Windows protegeu o computador", clique em **Mais informações** e em **Executar assim mesmo**.
-4. Acompanhe a janela preta. Ela abre o navegador para o login do GitHub e avisa quando terminou.
+4. O Windows pede a permissão de administrador: clique em **Sim**.
+5. Acompanhe a janela preta. Ela abre o navegador para o login do GitHub e avisa quando terminou.
 
-Se a janela disser que falta o `winget`, feche-a, clique no arquivo com o botão direito e escolha **Executar como
-administrador**.
+A permissão tem que ser dada pela sua própria conta. Se o Windows pedir a senha de outra conta (a sua não é
+administradora), o instalador para sem instalar nada, porque tudo iria para o perfil da outra conta. Nesse caso,
+siga as seções abaixo.
 
 Ele pode ser rodado de novo: pula o que já está instalado e nunca sobrescreve o `instalacao.yaml`. Quando
 terminar, continue na seção 6. Se ele parar com erro, a seção correspondente abaixo traz o passo manual.

@@ -3,16 +3,35 @@ rem Instalador do harness pessoal da KIOSK: baixe este arquivo e de dois cliques
 rem O que vem depois da linha #PS_INICIO e PowerShell; este cabecalho so o entrega ao PowerShell.
 title Instalador do harness KIOSK
 set "KIOSK_INSTALADOR=%~f0"
+set "KIOSK_USUARIO_ORIGINAL=%~1"
+rem fltmc so funciona com administrador: sem ele, reabre este arquivo pedindo a permissao.
+fltmc >nul 2>&1
+if errorlevel 1 goto elevar
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$p = (Get-Content -Raw -LiteralPath $env:KIOSK_INSTALADOR) -split '(?m)^#PS_INICIO.?$', 2; Invoke-Expression $p[1]"
 echo.
 if errorlevel 1 (echo A instalacao parou com erro. Leia a mensagem acima.) else (echo Pode fechar esta janela.)
 pause
+exit /b
+
+:elevar
+echo Pedindo permissao de administrador. Confirme na janela do Windows.
+powershell -NoProfile -Command "Start-Process -FilePath $env:KIOSK_INSTALADOR -ArgumentList ($env:USERNAME.Replace(' ', '')) -Verb RunAs"
+if errorlevel 1 (
+  echo.
+  echo A permissao de administrador foi negada. Nada foi instalado.
+  pause
+)
 exit /b
 #PS_INICIO
 # Instala o harness pessoal da KIOSK no Windows: as secoes 1, 3, 4 e 5 da windows.md.
 # Pode rodar de novo: o que ja existe e pulado, e o instalacao.yaml nunca e sobrescrito.
 # Mensagens sem acento de proposito: o PowerShell 5.1 le .ps1 sem BOM como ANSI e trocaria os acentos.
 $ErrorActionPreference = 'Stop'
+
+# Elevado com a senha de outra conta, tudo iria para o perfil dela (PATH, login do GitHub, plugin, instalacao.yaml).
+if ($env:KIOSK_USUARIO_ORIGINAL -and $env:KIOSK_USUARIO_ORIGINAL -ne $env:USERNAME.Replace(' ', '')) {
+    throw "A permissao de administrador veio de outra conta ($env:USERNAME), e a instalacao iria para o perfil dela. Siga o passo a passo manual da instalacao/windows.md com a sua conta."
+}
 
 function Update-Path {
     $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' +

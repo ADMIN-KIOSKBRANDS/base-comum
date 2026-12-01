@@ -4,6 +4,18 @@ Este caminho instala o Claude Code, o plugin `kiosk` (as skills da esteira) e o 
 busca na sua pasta pessoal só por stdio, sem rede e sem porta. Use o PowerShell, sem precisar de
 administrador. Ao terminar, leia [`harness-pessoal.md`](../harness-pessoal.md).
 
+## Atalho: o instalador
+
+O arquivo [`windows.ps1`](windows.ps1) faz as seções 1, 3, 4 e 5 de uma vez. Abra-o no GitHub, clique em
+**Download raw file** e rode no PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "$HOME\Downloads\windows.ps1"
+```
+
+Ele pode ser rodado de novo: pula o que já está instalado e nunca sobrescreve o `instalacao.yaml`. Quando
+terminar, continue na seção 6. Se ele parar com erro, a seção correspondente abaixo traz o passo manual.
+
 ## 1. Pré-requisitos
 
 Instale com o `winget`:

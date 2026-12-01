@@ -81,14 +81,28 @@ if (Test-Path $instalacao) {
     Write-Host "Criado $instalacao"
 }
 
-Write-Host '== 5/5 Plugin kiosk =='
-if ((claude plugin list | Out-String) -match 'kiosk@kiosk') {
-    Write-Host 'Plugin kiosk@kiosk ja instalado.'
-} else {
-    claude plugin marketplace add ADMIN-KIOSKBRANDS/second-brain
-    Assert-Saida 'claude plugin marketplace add'
-    claude plugin install kiosk@kiosk -y
-    Assert-Saida 'claude plugin install'
+Write-Host '== 5/5 Plugins: kiosk, superpowers e ponytail =='
+# Devolve $true quando o plugin esta instalado ao final. O Out-Host impede a saida de virar retorno.
+function Add-Plugin($id, $repositorio) {
+    if ((claude plugin list | Out-String) -match [regex]::Escape($id)) {
+        Write-Host "Plugin $id ja instalado."
+        return $true
+    }
+    # O resultado do marketplace nao decide nada: se ele ja existir, o install abaixo e que vale.
+    if ($repositorio) { claude plugin marketplace add $repositorio | Out-Host }
+    claude plugin install $id -y | Out-Host
+    return ($LASTEXITCODE -eq 0)
+}
+if (-not (Add-Plugin 'kiosk@kiosk' 'ADMIN-KIOSKBRANDS/second-brain')) {
+    throw 'A instalacao do plugin kiosk@kiosk falhou. Veja a secao 5 da instalacao/windows.md.'
+}
+# superpowers: a tecnica dentro de cada estacao da esteira; vem do diretorio embutido da Anthropic.
+# ponytail: mudanca minima de codigo. Nenhum dos dois impede o harness de funcionar.
+$extras = [ordered]@{ 'superpowers@anthropic-plugin-directory' = $null; 'ponytail@ponytail' = 'DietrichGebert/ponytail' }
+foreach ($id in $extras.Keys) {
+    if (-not (Add-Plugin $id $extras[$id])) {
+        Write-Warning "Nao deu para instalar $id. Instale depois pela secao 5 da instalacao/windows.md."
+    }
 }
 
 # Primeira subida do MCP: baixa o Python e as dependencias agora, para o /mcp conectar de primeira.

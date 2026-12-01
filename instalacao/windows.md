@@ -113,6 +113,15 @@ claude plugin marketplace add ADMIN-KIOSKBRANDS/second-brain
 claude plugin install kiosk@kiosk -y
 ```
 
+Instale também os dois plugins que acompanham a esteira. O `superpowers` traz a técnica usada dentro de cada
+estação (brainstorming, plano, TDD, revisão). O `ponytail` faz o agente resolver com a menor mudança de código:
+
+```powershell
+claude plugin install superpowers@anthropic-plugin-directory -y
+claude plugin marketplace add DietrichGebert/ponytail
+claude plugin install ponytail@ponytail -y
+```
+
 ## 6. Confira
 
 Agora, com o `instalacao.yaml` criado, rode `claude` pela primeira vez e siga o login pelo navegador:

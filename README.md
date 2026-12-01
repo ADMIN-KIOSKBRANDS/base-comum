@@ -22,28 +22,25 @@ clique em **Sim** no pedido de administrador. O passo a passo está na seção "
 
 <!-- Os dois desenhos são gerados: edite conteudo/*.json e rode `node scripts/gerar.ts` (skill kiosk-readme). -->
 
-### Memória pessoal e memória compartilhada
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/memorias-escuro.svg">
-  <img src="assets/memorias-claro.svg" alt="Memórias: Você e o agente: Consulta antes de agir, captura ao fechar um ciclo. MEMÓRIA COMPARTILHADA, Base da TI: Sistemas, decisões e regras, no GitHub da organização; consulta primeiro; captura: branch e PR, com o seu pedido. MEMÓRIA PESSOAL, Pasta pessoal: Daily, rascunhos e pendências, só na sua máquina; consulta depois; captura: o que é seu. O que é pessoal só vai para a base da TI com o seu pedido explícito.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/arquitetura-escuro.svg">
+  <img src="assets/arquitetura-claro.svg" alt="Caminho de uma demanda depois da instalação: Você (descreve a demanda no Claude Code) → pedido → Claude Code (plugins kiosk · superpowers · ponytail) → /kiosk:esteira-workflow → Esteira (sete estações, da Triagem ao Fechamento) → branch, testes e pull request → Repositório da demanda (o código só muda na Execução). MEMÓRIAS, a partir de Esteira: Memória pessoal (~/.second-brain/pessoal); Base da TI: consulta (sistemas, decisões e regras, no GitHub); Base da TI: captura (branch e PR, só com o seu pedido), tracejado: não acontece sozinho. Consulta às memórias no Discovery; captura no Fechamento.">
 </picture>
 
-- A captura é feita pela skill `kiosk:second-brain-capture`, ao fechar um ciclo.
+- A linha tracejada é o que não acontece sozinho: o conhecimento só sobe para a base da TI quando você pede, pela
+  skill `kiosk:second-brain-capture`.
 - O clone da base da TI e o MCP `second-brain` são para quem captura conhecimento nela. Sem eles, o agente consulta
-  só a pasta pessoal, e a base da TI se lê no GitHub.
-- Os detalhes estão em [`harness-pessoal.md`](harness-pessoal.md).
+  só a memória pessoal, pelo MCP `pessoal`.
+- Os detalhes das memórias estão em [`harness-pessoal.md`](harness-pessoal.md).
 
-### Fluxo de desenvolvimento
+### As estações da esteira
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/esteira-escuro.svg">
   <img src="assets/esteira-claro.svg" alt="Esteira: 01 Triagem: Define a trilha e o porte; 02 Discovery: Acha a causa com prova; 03 Spec: Fixa o que nunca pode acontecer; 04 Plano: Fatia em tarefas testáveis; 05 Execução: Teste antes do código; 06 Revisão: Outro par de olhos aprova; 07 Fechamento: Registra e entrega com prova. Premissa nova volta para a Spec.">
 </picture>
 
-- Toda demanda passa pela esteira, invocada com `/kiosk:esteira-workflow`.
 - Spec e Plano só avançam com a sua aprovação por escrito.
-- A consulta às memórias acontece no Discovery; a captura, no Fechamento.
 - Os detalhes estão em [`manifesto-e-esteira.md`](manifesto-e-esteira.md).
 
 ## Sistemas

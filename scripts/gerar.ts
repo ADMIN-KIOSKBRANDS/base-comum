@@ -7,7 +7,7 @@ import type { Componente } from './svg/base.ts';
 import { capa, lerSimbolo } from './svg/capa.ts';
 import { esteira } from './svg/esteira.ts';
 import { manifesto } from './svg/manifesto.ts';
-import { memorias } from './svg/memorias.ts';
+import { arquitetura } from './svg/arquitetura.ts';
 import { esc } from './texto.ts';
 
 const raiz = fileURLToPath(new URL('..', import.meta.url));
@@ -20,7 +20,7 @@ function componentes(p: Paleta, simbolo: string): [string, () => Componente][] {
     ['capa', () => capa(conteudo('capa'), p, simbolo)],
     ['esteira', () => esteira(conteudo('esteira'), p)],
     ['manifesto', () => manifesto(conteudo('manifesto'), p)],
-    ['memorias', () => memorias(conteudo('memorias'), p)],
+    ['arquitetura', () => arquitetura(conteudo('arquitetura'), p)],
   ];
   return todos.filter(([nome]) => existsSync(join(raiz, 'conteudo', `${nome}.json`)));
 }

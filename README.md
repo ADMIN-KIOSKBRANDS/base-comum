@@ -11,6 +11,13 @@ A busca por agente chega com o servidor central (fase 2). Por ora, a leitura é 
 2. [`harness-pessoal.md`](harness-pessoal.md): a pasta pessoal, o `instalacao.yaml`, os MCPs e o harness enxuto.
 3. [`manifesto-e-esteira.md`](manifesto-e-esteira.md): o manifesto de engenharia e a esteira de entrega.
 
+## Instalador para Windows
+
+**[Baixar o `windows.cmd`](https://github.com/ADMIN-KIOSKBRANDS/base-comum/releases/download/instalador/windows.cmd)**
+(é preciso estar logado no GitHub com a conta da organização). Depois de baixar, dê dois cliques no arquivo e
+clique em **Sim** no pedido de administrador. O passo a passo está na seção "Atalho" de
+[`instalacao/windows.md`](instalacao/windows.md).
+
 ## Sistemas
 
 | Sistema | Página | Estado da prova |

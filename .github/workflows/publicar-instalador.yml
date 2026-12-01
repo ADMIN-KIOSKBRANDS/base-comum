@@ -1,0 +1,27 @@
+name: Publicar instalador
+
+# Mantem o link de download do README apontando para o windows.cmd atual do main.
+on:
+  push:
+    branches: [main]
+    paths:
+      - instalacao/windows.cmd
+      - .github/workflows/publicar-instalador.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enviar o windows.cmd para a release "instalador"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view instalador >/dev/null 2>&1 || gh release create instalador \
+            --title "Instalador do harness (Windows)" \
+            --notes "Cópia do instalacao/windows.cmd do main, trocada a cada mudança. Não edite à mão."
+          gh release upload instalador instalacao/windows.cmd --clobber

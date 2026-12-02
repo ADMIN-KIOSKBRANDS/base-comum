@@ -1,0 +1,12 @@
+{
+  "estacoes": [
+    { "nome": "Triagem", "linha": "Define a trilha e o porte" },
+    { "nome": "Discovery", "linha": "Acha a causa com prova" },
+    { "nome": "Spec", "linha": "Fixa o que nunca pode acontecer" },
+    { "nome": "Plano", "linha": "Fatia em tarefas testáveis" },
+    { "nome": "Execução", "linha": "Teste antes do código" },
+    { "nome": "Revisão", "linha": "Outro par de olhos aprova" },
+    { "nome": "Fechamento", "linha": "Registra e entrega com prova" }
+  ],
+  "retorno": "Premissa nova volta para a Spec"
+}

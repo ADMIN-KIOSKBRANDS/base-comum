@@ -1,0 +1,18 @@
+{
+  "titulo": "Caminho de uma demanda depois da instalação",
+  "caminho": [
+    { "tipo": "ext", "titulo": "Você", "linha": "descreve a demanda no Claude Code", "seta": "pedido" },
+    { "tipo": "box", "titulo": "Claude Code", "mono": "plugins kiosk · superpowers · ponytail", "setaMono": "/kiosk:esteira-workflow" },
+    { "tipo": "hl", "titulo": "Esteira", "linha": "sete estações, da Triagem ao Fechamento", "seta": "branch, testes e pull request" },
+    { "tipo": "box2", "titulo": "Repositório da demanda", "linha": "o código só muda na Execução" }
+  ],
+  "notas": ["Consulta às memórias no Discovery; captura no Fechamento."],
+  "grupo": {
+    "rotulo": "MEMÓRIAS",
+    "itens": [
+      { "tipo": "box", "titulo": "Memória pessoal", "mono": "~/.second-brain/pessoal" },
+      { "tipo": "ext", "titulo": "Base da TI: consulta", "linha": "sistemas, decisões e regras, no GitHub" },
+      { "tipo": "off", "titulo": "Base da TI: captura", "linha": "branch e PR, só com o seu pedido" }
+    ]
+  }
+}

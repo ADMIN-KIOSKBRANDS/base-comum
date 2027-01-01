@@ -46,3 +46,25 @@ Cada setor mantém seu catálogo no próprio repositório, em
 `docs/eventos/catalogo-de-fatos.md`, declarando tipo, significado, entidade,
 quem percebe e quem pode assinar. Setor novo entra declarando fatos, sem
 mudança na malha.
+
+## Observabilidade técnica (OpenTelemetry)
+
+Fato de negócio viaja pela malha de eventos. Como o sistema se comportou por
+dentro é observabilidade técnica, no padrão OpenTelemetry. Os dois se ligam
+pelo `correlacao_id` do envelope, que vira atributo de todo rastro e métrica
+do caso. Desenho completo em `desenho-opentelemetry.md`, neste diretório.
+
+Regras mínimas:
+
+1. Publicar, consumir e exceção geram rastro com `evento.id`, `evento.tipo`,
+   `evento.setor` e `correlacao_id` como atributos. Nunca dado pessoal nem
+   segredo em atributo.
+2. Métrica por tipo de fato: publicados, consumidos, duplicados e exceções,
+   com tempo de consumo. Nome de métrica segue o padrão do OpenTelemetry,
+   em inglês e com ponto separando o domínio.
+3. Coletor é infraestrutura central, não de cada setor. Setor exporta por
+   HTTP no formato do padrão; quem guarda, retém e amostra é a plataforma.
+4. Amostragem e retenção são decisão de custo registrada, não padrão escondido
+   de biblioteca.
+5. Dependência instalada sem instrumentação não conta como implementado.
+   Estado se declara pelo que emite, não pelo que está no `package.json`.
